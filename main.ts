@@ -13,6 +13,9 @@ function validate(text: string): void {
   if (text.length < 1 || text.length > 160) throw new Error(`line is ${text.length} chars, cap is 160`);
   if (text.includes('\n')) throw new Error('line must be a single line');
   if (!/mother/i.test(text) || !/thermostat/i.test(text)) throw new Error('line lost its dad markers');
+  if (!/pay for everything/i.test(text)) throw new Error('dad must mention paying for everything');
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length < 10) throw new Error('line too thin to sound like dad');
 }
 validate(line);
 
